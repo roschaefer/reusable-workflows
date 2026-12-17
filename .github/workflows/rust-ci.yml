@@ -49,7 +49,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: rustfmt, clippy
 
@@ -60,7 +60,7 @@ jobs:
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
 
       - name: Install cargo-audit and cargo-machete
-        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2
         with:
           tool: cargo-audit,cargo-machete
 
@@ -88,11 +88,11 @@ jobs:
 
       - name: Install Nix
         if: inputs.needs_scrut && runner.os == 'Linux'
-        uses: DeterminateSystems/nix-installer-action@9c6b7c2d7dfd40c868d9f6bd8cd9139fd5390945 # main
+        uses: DeterminateSystems/nix-installer-action@c8249a3f7a40404c74628cf4686960563414c544 # main
 
       - name: Cache Nix store
         if: inputs.needs_scrut && runner.os == 'Linux'
-        uses: DeterminateSystems/magic-nix-cache-action@d0ed438391ae44bce49f44797e2a0e71d8dcb232 # main
+        uses: DeterminateSystems/magic-nix-cache-action@7a757cab7ee1211f45fdf169aa82f04b7296e697 # main
 
       - name: Check formatting
         run: just fmt-check
